@@ -24,4 +24,9 @@
     <ProjectReference Include="..\..\src\SnippetLauncher.Core\SnippetLauncher.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- WPF-free logic from the Windows-only App project, linked as source (this project is net10.0). -->
+    <Compile Include="..\..\src\SnippetLauncher.App\Services\PopupCloseDecision.cs" Link="Linked\PopupCloseDecision.cs" />
+  </ItemGroup>
+
 </Project>

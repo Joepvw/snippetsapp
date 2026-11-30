@@ -30,6 +30,7 @@ public partial class SearchPopupWindow : Window
     private SearchPopupViewModel? _vm;
     private int _showGeneration;
     private bool _prewarmOnly;
+    private bool _appShuttingDown;
 
     /// <summary>True once the popup has been shown to the user at least once.</summary>
     public bool HasBeenShown { get; private set; }
@@ -189,6 +190,27 @@ public partial class SearchPopupWindow : Window
     }
 
     public void ClosePopup() => HidePopup();
+
+    /// <summary>
+    /// Called by the app when it starts shutting down: from here on the popup may really close.
+    /// </summary>
+    public void PrepareForShutdown()
+    {
+        _appShuttingDown = true;
+        HidePopup();
+    }
+
+    protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+    {
+        // Alt+F4 (or any other close request) must not destroy the instance the app keeps using:
+        // a closed window cannot be shown again, so every later hotkey would fail.
+        if (PopupCloseDecision.ShouldHideInsteadOfClose(_prewarmOnly, _appShuttingDown))
+        {
+            e.Cancel = true;
+            HidePopup();
+        }
+        base.OnClosing(e);
+    }
 
     private void HidePopup()
     {
