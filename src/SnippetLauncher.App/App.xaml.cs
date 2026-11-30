@@ -585,7 +585,7 @@ public partial class App : Application
         try
         {
             _services?.GetService<IGlobalHotkeyService>()?.Dispose();
-            _popup?.ClosePopup();
+            _popup?.PrepareForShutdown();
             var git = _gitService;
             git?.StopAutoSyncAndCancelNetwork();
             await ShutdownDrain.RunAsync(_activeRepository?.DrainAsync() ?? Task.CompletedTask,
