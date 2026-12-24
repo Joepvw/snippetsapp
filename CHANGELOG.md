@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.3] — 2026-12-24
+
+### Fixed
+- Alt+F4 in de zoekpopup verbergt het venster nu, net als Escape. Eerder sloot het de popup definitief en gaf elke volgende sneltoets een foutmelding tot je de app opnieuw startte.
+
+### Security
+- De bibliotheek die snippetbestanden leest en schrijft (YamlDotNet) is bijgewerkt naar 18.1.2 vanwege een beveiligingsmelding (GHSA-r5w3-c3gf-w53h). Daarmee blijven een titel, tag of standaardwaarde zoals `null` of `~` ook bewaard; eerder raakte de app die kwijt.
+
 ## [1.1.2] — 2026-11-26
 
 ### Fixed
@@ -101,7 +109,8 @@ First usable release.
 - xUnit test suite covering placeholder engine, slug helper, hotkey binding, in-process command bus, and Git service.
 - GitHub Actions CI workflow.
 
-[Unreleased]: https://github.com/Joepvw/snippetsapp/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/Joepvw/snippetsapp/compare/v1.1.3...HEAD
+[1.1.3]: https://github.com/Joepvw/snippetsapp/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Joepvw/snippetsapp/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Joepvw/snippetsapp/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Joepvw/snippetsapp/compare/v1.0.4...v1.1.0
